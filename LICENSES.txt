@@ -1,0 +1,16 @@
+THIRD-PARTY DATA ATTRIBUTION
+
+OpenJLPT
+https://github.com/evanclan/OpenJLPT
+Community vocabulary, kanji and grammar data are retrieved from OpenJLPT.
+OpenJLPT is distributed under Creative Commons Attribution-ShareAlike 4.0 International
+(CC BY-SA 4.0). See the repository for its current attribution and licence details.
+
+EDRDG
+The OpenJLPT dictionary data acknowledges the Electronic Dictionary Research and Development
+Group (EDRDG), including JMdict / KANJIDIC resources. See:
+https://www.edrdg.org/edrdg/licence.html
+
+The course structure, day mappings, reading drills, listening dialogues, local glossary,
+UI and app code in this package are original compilation/learning materials created for this
+study app. The app does not reproduce pages or full exercises from the user's textbooks.
