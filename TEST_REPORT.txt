@@ -5,10 +5,10 @@ AUTOMATED CHECKS: PASS
 1. Vocabulary inventory: exactly 843 entries = 793 preserved original entries + 50 approved supplementary entries.
 2. Supplement list: all 50 approved words present in the requested order; no overlap with the original 793.
 3. Original vocabulary preservation: the first 793 entries retain the original source order.
-4. Vocabulary coverage: all 843 entries are assigned to the 35-day curriculum, 24–25 new entries per day.
+4. Vocabulary coverage: all 843 entries are assigned to the 35-day curriculum, 6-30 new entries per day, grouped by theme.
 5. Vocabulary fields: all entries have English meaning, Hinglish meaning, reading, romaji, part of speech, topic, example Japanese, example romaji and example Hinglish. No generic missing-meaning fallback remains.
 6. Curriculum: exactly 35 days, numbered 1–35, following the user's final outline rather than the old 79-to-35 mapping.
-7. Daily lesson load: every day includes 24–25 vocabulary entries and 3 kanji; five checkpoint days include 4 kanji, covering all 110 entries.
+7. Daily lesson load: every day includes 6-30 vocabulary entries (grouped by theme) and 3 kanji; five checkpoint days include 4 kanji, covering all 110 entries.
 8. Grammar examples: every grammar focus has at least five examples with Japanese, romaji and Hinglish meaning.
 9. Controlled readings: every day has at least six short sentences, kana-first (no kanji in the reading passages), with vocabulary-use metadata checked against words taught by that day. Spaces are included for beginner word segmentation.
 10. Question banks: each day has at least 25 questions; each question has an answer, explanation and distinct answer options. Question order and options are randomized on each attempt.
@@ -52,3 +52,37 @@ Official N5 uses scaled scores: 80/180 overall, 38/120 for Language Knowledge (V
 
 USER ACTION REQUIRED
 Upload the extracted folder contents to the repository root, enable GitHub Pages from main /(root), open the HTTPS page in Chrome, install the PWA, load it once online, then test offline. Follow Upload Guide PDF and START_HERE.txt.
+
+UPDATE: KANA SECTION FIX
+Bug: renderKana() read course.kana.dakutenHiragana / handakutenHiragana / dakutenKatakana / handakutenKatakana, which do not exist in course.json (the data has plain text keys dakuten / handakuten). The call threw "Cannot read properties of undefined (reading 'map')", so the Kana page never rendered, the kana check could not start, and Day 1 stayed locked.
+Fix: app.js now builds those four arrays itself when they are missing. sw.js cache name changed so devices load the fixed app.js.
+Verified in a Node DOM-stub test: original app.js fails; fixed app.js opens Kana page, runs the 10-question kana check, passes with all-correct answers, Day 1 unlocks and renders. A real phone/browser test has not been run.
+
+UPDATE 2: LOGIC FIXES (verified with Node DOM-stub simulation)
+1. Pacing: Day N+1 now opens only on a calendar date AFTER the date Day N was first passed (passDates). Before, a late learner could pass several days on one date.
+2. Flashcards: new cards now come only from days already opened/passed (before: from the start of the vocabulary list, regardless of day). Marking a lesson complete adds that day's vocabulary to spaced revision.
+Simulation results: all 35 days pass in sequence on consecutive dates; failing (0%) keeps next day locked; cumulative tests contain questions from every earlier day; all tabs/tools, flashcards, particle quiz, Sensei, mock (3 sections), readiness, planner, N4, backup export and print report ran without errors. 996 mastery questions: every answer is among its options, no duplicate options.
+
+KNOWN ISSUES NOT FIXED (content quality, listed honestly)
+- All 59 grammar points share one generic "common mistake" sentence and one generic guided-practice prompt ("Complete the pattern ...").
+- Some days' vocabulary is not thematic (e.g. Day 1 includes しぬ, 急いだ, 友達); some grammar examples do not match their pattern (Day 1 です uses greetings); only 170 of 295 grammar examples are distinct.
+- Many grammar test questions match formation labels rather than test real usage.
+- Wrong vocabulary answers go to the Mistake Notebook but are not yet scheduled back into flashcards.
+- No About tab in the bottom navigation.
+- Not tested on a real phone/browser (installation, offline, microphone, TTS, YouTube).
+
+UPDATE 3: GRAMMAR CONTENT
+All 59 grammar points now have their own common mistake (wrong -> right with a reason), a real guided-practice prompt, answer and explanation, written in Hinglish. The filler line and the generic "Complete the pattern" prompt are gone (checked: 0 left, 59 distinct mistakes, no empty fields). Full 35-day, catch-up and kana simulations re-run on the patched data: pass.
+Still open from the list above: non-thematic vocabulary per day, repeated/mismatched grammar examples, formation-label style grammar test questions, wrong vocabulary not auto-scheduled into flashcards, no About tab, no real-device test. sw.js cache name changed so phones reload the new data.
+
+UPDATE 4: VOCABULARY, QUESTIONS, EXAMPLES, TOOLS (verified in Node DOM-stub tests)
+1. Vocabulary is regrouped by theme using the order of the supplied 79-day source lists mapped onto the 35-day outline; the 50 supplementary words are placed by topic (dates Day 5, family/body Day 14, home Day 13, food/tableware Day 9, tickets Day 8). Words used in a day's reading, dialogue or grammar examples are never taught after that day (checked: 0 violations). Still 843 entries (793 original + 50), each in exactly one day. Per-day counts now vary (see meta.dailyVocabularyCounts; Day 35 has only 6 because it is the final assessment day).
+2. 843 vocabulary questions regenerated with distractors of the same part of speech/topic. Old formation-label grammar questions replaced with 59 usage questions built from the guided-practice items (996 questions total; all answers inside their options, no duplicate options).
+3. 843 vocabulary example sentences rewritten: the 273 nonsense/filler ones (e.g. "まいにち だいがく。") are gone; examples now use a template suited to word type (noun, adjective, ます verb, plain verb, bare word/phrase). They are simple template sentences, not natural writing.
+4. Wrong vocabulary answers in a test now go back into flashcards (due today). About tab added to the bottom navigation.
+Tests passing: 35-day chain, late-pass pacing, kana flow, every tab/tool, mock (3 sections), readiness, backup export, wrong-vocab->flashcards, About tab.
+
+STILL OPEN
+- Hinglish glosses were not fully proofread; spot check shows mostly fine, some awkward ("sunna (while listening to music)"), and at least one wrong (もう, fixed). Review them as you study.
+- Grammar example sentences across different points of the same day still overlap in places (295 examples, ~170 distinct).
+- No real-device test (install, offline, microphone, TTS, YouTube).

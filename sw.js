@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'sae-jlpt-n5-v4-20261128';
+const CACHE_NAME = 'sae-jlpt-n5-v4-20261128-r4';
 const CORE = [
   './', './index.html', './styles.css', './app.js', './course.json',
   './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
