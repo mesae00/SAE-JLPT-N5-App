@@ -1,12 +1,46 @@
-START HERE — ANDROID INSTALL
+SAE JLPT N5 APP — UPLOAD AND INSTALL
 
-1) Download and extract JLPT_N5_Final_App.zip.
-2) This package is a PWA website, not a signed APK.
-3) To install it as an Android app, upload the extracted FILES to an HTTPS static host.
-   GitHub Pages steps are in README.txt.
-4) Open the published HTTPS URL in Chrome on Android.
-5) Chrome menu (⋮) > Install app / Add to Home screen.
-6) Open the app once while online so its reference data can load and cache.
+1) Download the ZIP and extract it.
+2) Open your GitHub repository: https://github.com/mesae00/SAE-JLPT-N5-App
+3) Upload the CONTENTS of the extracted folder to the repository root. Do not upload an extra wrapper folder around them.
+4) Confirm these files are visible at the repository root:
+   index.html
+   app.js
+   course.json
+   styles.css
+   manifest.webmanifest
+   sw.js
+   icon.svg
+   icon-192.png
+   icon-512.png
+   README.txt
+   START_HERE.txt
+   LICENSES.txt
+   TEST_REPORT.txt
+5) Commit the uploaded files to the main branch.
+6) In GitHub, open Settings → Pages.
+7) Under Build and deployment, choose Deploy from a branch.
+8) Select branch main and folder /(root), then Save.
+9) Wait for GitHub Pages to publish the site. Open the HTTPS URL shown in Settings → Pages.
+10) Open the published URL in Chrome on Android. Use Chrome menu → Install app or Add to Home screen.
+11) Open the installed app once while online. Let course.json load and the service worker cache the files.
+12) Test offline: switch on Airplane mode and reopen the app. Lessons, dictionary, kanji, tests and saved progress should work. YouTube and external references will not.
 
-If you simply tap index.html from inside the ZIP, Chrome will open it as a file/page; it will
-not install as a PWA. All files must stay together in the hosted folder.
+FIRST USE
+- Start with Kana Foundation.
+- Pass the 10-question kana check (80% or more).
+- Day 1 opens on the start date. Day 2 opens on the next calendar date only after Day 1 passes its cumulative test.
+- Complete the lesson and notebook tasks, then take the cumulative mastery test.
+- Below 80%: revise mistakes and retry. Next day remains locked.
+
+BACKUP
+Tools → Backup → Export JSON. Keep a copy somewhere safe. Import replaces the current local progress after confirmation.
+
+TROUBLESHOOTING
+- Blank screen: confirm course.json and app.js are in the same root folder as index.html.
+- Install option missing: open the HTTPS GitHub Pages URL in Chrome, not inside the GitHub app or a file manager.
+- Offline data missing: open the site online once and wait for the cache to finish, then reload.
+- Changes not appearing: refresh the GitHub Pages site; if an old service worker is active, close the app and reload the site online once.
+- Lost progress: restore the most recent JSON backup. Progress does not sync automatically between devices.
+
+The app is a PWA, not an APK. The daily load is intensive: 24–25 new vocabulary entries and 3–4 kanji per day. Plan additional revision time if needed. The repository is not modified by this ZIP; uploading and committing are steps you perform yourself.

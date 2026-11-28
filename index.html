@@ -1,31 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101b2b"><meta name="description" content="A structured 35-day JLPT N5 study app with vocabulary, kanji, grammar, reading, listening and revision gates.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
-<title>JLPT N5 — 35 Day Course</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13243a">
+<meta name="description" content="Offline-first, guided Japanese JLPT N5 study system with 35-day lessons, vocabulary, kanji, grammar, revision and mock practice.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>SAE JLPT N5 App</title>
 </head>
 <body>
-<header class="topbar"><div class="brand"><div class="brand-mark">日</div><div><b>JLPT N5</b><small>35-day guided course</small></div></div><div class="top-actions"><span id="dataStatus" class="status">Loading study data…</span><button id="installBtn" class="small-btn hidden">Install</button></div></header>
-<main>
-<section id="homeView" class="view active"></section>
-<section id="courseView" class="view"></section>
-<section id="vocabView" class="view"></section>
-<section id="kanjiView" class="view"></section>
-<section id="grammarView" class="view"></section>
-<section id="listeningView" class="view"></section>
-<section id="sourcesView" class="view"></section>
-</main>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="SAE JLPT N5 home"><span class="brand-mark">日</span><span><b>SAE JLPT N5</b><small>35-day guided learning</small></span></a>
+  <div class="top-actions"><span id="offlineStatus" class="status-pill">Offline-ready</span><button id="installBtn" class="btn tiny hidden">Install</button></div>
+</header>
+<main id="app" aria-live="polite"><div class="loading-card">Loading your Japanese course…</div></main>
 <nav class="bottom-nav" aria-label="Main navigation">
-<button data-tab="home" class="nav-item active"><span>⌂</span><small>Home</small></button>
-<button data-tab="course" class="nav-item"><span>▤</span><small>35 Days</small></button>
-<button data-tab="vocab" class="nav-item"><span>あ</span><small>Vocab</small></button>
-<button data-tab="kanji" class="nav-item"><span>字</span><small>Kanji</small></button>
-<button data-tab="grammar" class="nav-item"><span>文</span><small>Grammar</small></button>
-<button data-tab="listening" class="nav-item"><span>♫</span><small>Listen</small></button>
-<button data-tab="sources" class="nav-item"><span>ⓘ</span><small>About</small></button>
+  <button data-tab="home" class="nav-item active"><span>⌂</span><small>Home</small></button>
+  <button data-tab="learn" class="nav-item"><span>学</span><small>Learn</small></button>
+  <button data-tab="tools" class="nav-item"><span>道</span><small>Tools</small></button>
+  <button data-tab="listen" class="nav-item"><span>♫</span><small>Listen</small></button>
+  <button data-tab="progress" class="nav-item"><span>▥</span><small>Progress</small></button>
 </nav>
 <div id="toast" class="toast" role="status"></div>
+<input id="backupFile" type="file" accept="application/json,.json" hidden>
 <script src="app.js" defer></script>
-</body></html>
+</body>
+</html>

@@ -1,73 +1,45 @@
-JLPT N5 — 35 DAY GUIDED COURSE
-================================
+SAE JLPT N5 APP
+Version 4.0.0 | Updated 28 November 2026
 
 WHAT THIS IS
-------------
-An installable Progressive Web App (PWA) for Android Chrome and other modern browsers.
-It is NOT a signed Android APK. The ZIP contains the app's static website files.
+A mobile-first, installable Progressive Web App (PWA) for guided Japanese N5 study. It is not an APK and it does not require a server-side account. It runs from a static HTTPS host such as GitHub Pages.
 
-COURSE CONTENT
---------------
-- 35 sequential days, preserving the 79-block curriculum and the 35-day mapping.
-- 1,000 vocabulary study entries: 793 unique written forms from the source curriculum +
-  207 supplementary beginner entries. Some entries are inflected forms or phrases.
-- 110 kanji: 79 from the source curriculum + 31 beginner extensions.
-- N5 grammar reference: 81 community-listed points when the online OpenJLPT dataset loads;
-  offline fallback includes 35 core grammar patterns.
-- 35 short reading drills and 35 short listening dialogues.
-- Text-to-speech audio using the device's Japanese voice when available. There are no
-  pre-recorded native-speaker audio files.
-- Five daily study checks and a 5-question revision gate. A score of 4/5 unlocks the next day.
-- A 20-question final mini mock unlocks after all 35 days are passed.
-- Progress and custom meanings are stored on the device. Export a progress backup from About.
+COURSE DATA
+- 35 sequential study days.
+- 793 preserved original vocabulary entries + 50 approved supplementary entries = exactly 843 entries.
+- English meaning, Hinglish meaning field, reading, romaji, part of speech, topic and example fields are included in the bundled vocabulary database.
+- 110 kanji study entries with meaning, on/kun readings, examples and stroke counts. JLPT does not publish one fixed official kanji list; treat this as a practical course set, not an official list.
+- Hiragana and katakana foundation, voiced sounds, combinations, small っ and long vowels.
+- 35-day course outline follows the user's final curriculum, not the old 79-to-35 mapping.
 
-IMPORTANT JLPT NOTE
-------------------
-The JLPT does not publish one fixed official N5 kanji or vocabulary checklist. The 110 kanji
-and 1,000 vocabulary entries are practical study targets, not an official exam list.
-The OpenJLPT dataset is a community reference, not an official JLPT source.
+LEARNING FEATURES
+- Calendar-based day unlocks. Day 1 is available after the kana check on the start date; Day N opens no earlier than start date + N-1 days and only after Day N-1 passes.
+- Cumulative mastery tests include at least one question from every day covered so far, plus extra randomized questions. The app's 80% gate is a learning rule, not an official JLPT score.
+- Offline dictionary, local Sensei Helper, flashcards (Again/Hard/Good/Easy), mistake notebook, particle lab, conversation scenarios, listening tracker, daily planner, JSON backup/restore and progress report.
+- Speaking recorder and playback depend on browser microphone support. There is no automatic speech recognition or pronunciation grading.
+- Device text-to-speech depends on an installed Japanese voice. It is not bundled native audio.
+- The linked YouTube playlist requires internet. Individual video metadata is not assigned to days because it was not independently verified.
+- Mock practice uses original questions and JLPT N5 section timings: Vocabulary 20 min; Grammar + Reading 40 min; Listening 30 min. It is not an official JLPT paper and its raw practice percentage is not an official scaled score.
 
-FIRST USE / OFFLINE
--------------------
-Open the app online once so the grammar, kanji and dictionary reference files can load and be
-cached. After that, the static app and cached reference data should work offline on the same
-browser/device. If the external reference cannot load, the app still has the local course,
-local glossary and 35-pattern grammar fallback.
+OFFICIAL JLPT REFERENCE
+The official JLPT N5 pass standard is 80/180 overall, with minimums of 38/120 for Language Knowledge (Vocabulary/Grammar) + Reading and 19/60 for Listening. JLPT uses scaled scores; do not convert the app's raw practice percentage into an official score.
+Official test timing and scoring references:
+https://www.jlpt.jp/e/guideline/testsections.html
+https://www.jlpt.jp/e/guideline/results.html
 
-INSTALL ON ANDROID
-------------------
-A PWA must be served from HTTPS to be installable. Opening index.html directly from a ZIP or
-from a local file manager does not install it as an app.
+OFFLINE BEHAVIOUR
+After the app has loaded once online and the service worker has cached its files, lessons, dictionary, kanji, tests, progress and backup features are available offline. The YouTube playlist, external stroke-order reference and browser voice availability require their respective services/device features.
 
-Phone-friendly GitHub Pages route:
-1. Extract this ZIP on your phone.
-2. In a browser, sign in to GitHub and create a new repository.
-3. Upload the CONTENTS of this folder (index.html, app.js, course.json, styles.css,
-   manifest.webmanifest, sw.js, icons) to the repository root.
-4. In the repository, open Settings > Pages.
-5. Select Deploy from a branch, choose the main branch and /(root), then Save.
-6. After GitHub Pages publishes the site, open its HTTPS address in Chrome on Android.
-7. Open Chrome's menu and choose Install app or Add to Home screen.
+IMPORTANT
+- Do not remove course.json, app.js, styles.css, manifest.webmanifest or sw.js from the app root.
+- Do not open index.html directly from a file manager. Use GitHub Pages or another HTTPS static host so the service worker and installation work.
+- Progress is stored locally in the browser on this device. Export JSON backups regularly. Clearing browser site data can erase local progress.
+- Do not upload copyrighted textbook PDFs to a public repository. This app uses original practice examples and summaries; consult LICENSES.txt for references.
 
-You can use another HTTPS static host instead. Keep all app files in the same folder.
+STRUCTURAL VALIDATION
+A structural data test is included at tests/validate-course.js. Run with Node.js:
+node tests/validate-course.js
 
-PROGRESS / DATA
----------------
-Progress is stored in browser local storage on this device. It is not synced between devices.
-Use About > Export progress to save a JSON backup. Clearing Chrome site data can remove local
-progress and custom meanings.
-
-SOURCES & ATTRIBUTION
----------------------
-- User-provided JLPT N5 79-day curriculum and 35-day bootcamp mapping.
-- User-provided JLPT N5 self-study book, syllabus checklist and roadmap.
-- User-provided kana workbook, Minna no Nihongo references, Genki workbook and Kanji N5-N4
-  challenge reference. Textbook pages are not reproduced in this app.
-- OpenJLPT community dataset: https://github.com/evanclan/OpenJLPT (CC BY-SA 4.0).
-- EDRDG JMdict / KANJIDIC acknowledgement and licence: https://www.edrdg.org/edrdg/licence.html
-- Official JLPT overview: https://www.jlpt.jp/e/about/levelsummary.html
-- Official JLPT test sections: https://www.jlpt.jp/e/guideline/testsections.html
-
-GENKI BOOK FOR JAPANESE LEARNER.pdf was included as a supplementary reference in the earlier source review,
-and genki workbook.pdf is present as a supplementary exercise reference. The original PDFs remain in your
-Library; they are not bundled into this ZIP.
+DAILY STUDY LOAD
+All 843 vocabulary entries are assigned across the 35-day course: 24–25 new entries per day. All 110 kanji are assigned across the course: 3 per day, with 4 on five spaced checkpoint days. Every grammar focus includes five kana-first example sentences. Daily readings contain at least six short sentences and use vocabulary assigned by that day; spaces are inserted to help beginners see word boundaries.
+This is an intensive schedule. Some learners will need more than 90 minutes per day and additional review days. The schedule is not a promise of a JLPT pass in 35 calendar days.

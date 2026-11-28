@@ -1,0 +1,54 @@
+SAE JLPT N5 APP — TEST REPORT
+Version 4.0.0 | 28 November 2026
+
+AUTOMATED CHECKS: PASS
+1. Vocabulary inventory: exactly 843 entries = 793 preserved original entries + 50 approved supplementary entries.
+2. Supplement list: all 50 approved words present in the requested order; no overlap with the original 793.
+3. Original vocabulary preservation: the first 793 entries retain the original source order.
+4. Vocabulary coverage: all 843 entries are assigned to the 35-day curriculum, 24–25 new entries per day.
+5. Vocabulary fields: all entries have English meaning, Hinglish meaning, reading, romaji, part of speech, topic, example Japanese, example romaji and example Hinglish. No generic missing-meaning fallback remains.
+6. Curriculum: exactly 35 days, numbered 1–35, following the user's final outline rather than the old 79-to-35 mapping.
+7. Daily lesson load: every day includes 24–25 vocabulary entries and 3 kanji; five checkpoint days include 4 kanji, covering all 110 entries.
+8. Grammar examples: every grammar focus has at least five examples with Japanese, romaji and Hinglish meaning.
+9. Controlled readings: every day has at least six short sentences, kana-first (no kanji in the reading passages), with vocabulary-use metadata checked against words taught by that day. Spaces are included for beginner word segmentation.
+10. Question banks: each day has at least 25 questions; each question has an answer, explanation and distinct answer options. Question order and options are randomized on each attempt.
+11. Kanji inventory: 110 entries; all have a stroke count, on-reading field, kun-reading field, meaning, example and day assignment.
+12. Tools data: 13 particles, 10 conversation scenarios and the supplied listening playlist reference are present.
+13. PWA structure: index, app JS, course JSON, CSS, manifest, service worker and both PNG icons exist at the root.
+14. JavaScript syntax: app.js and sw.js pass Node syntax checks.
+15. JSON: course.json and manifest.webmanifest parse successfully.
+16. Dependency check: no external CDN or online AI/API dependency found in app source. YouTube playlist and external KanjiVG reference are intentionally external links.
+17. Speech integrity: no SpeechRecognition / automatic pronunciation grading code is present.
+18. Calendar logic: test simulation confirms a start date of 28 Nov 2026 gives Day 1 = 28 Nov, Day 2 = 29 Nov, Day 3 = 30 Nov. Previous-day mastery is also required in app logic.
+19. Service-worker cache list: all app-shell files referenced by the service worker exist.
+20. HTTP static-serving smoke test: root HTML, JS, JSON, CSS, manifest, service worker and icons returned HTTP 200 in a local static-server test.
+
+FEATURES PRESENT IN THE PACKAGE
+- Hiragana and katakana charts, dakuten/handakuten charts, small ゃ・ゅ・ょ combinations, small っ and long-vowel guidance, plus a 10-question kana check.
+- 35 detailed lessons with all 843 vocabulary entries and all 110 kanji assigned to days.
+- Daily grammar examples, controlled reading, listening, speaking/shadowing, writing instructions, guided and independent practice, revision and cumulative mastery tests.
+- Calendar-based unlocks; Day N test covers at least one question from every day 1..N plus extra questions. App gate = 80%.
+- Flashcards with Again / Hard / Good / Easy and 1/2/4/7-day intervals.
+- Mistake notebook, offline dictionary, local prewritten Sensei Helper, particle lab and conversation scenarios.
+- YouTube playlist embed/link and listening completion tracker.
+- Browser/device Japanese TTS where available; microphone recording/playback where supported.
+- Daily planner time target, streak tracking, dark mode, JSON backup/restore and print-to-PDF progress report.
+- Timed original JLPT-style mock sections: Vocabulary 20 min; Grammar + Reading 40 min; Listening 30 min.
+- Final readiness assessment and N4 bridge roadmap.
+
+NOT VERIFIED IN THIS ENVIRONMENT
+- Actual installation on the user's Android phone.
+- Real offline reopening after GitHub Pages has cached the service worker on that phone.
+- Microphone permissions and Japanese TTS voice availability on the user's device.
+- YouTube playback availability in the user's region/device.
+- GitHub Pages publication, because no repository files were uploaded or committed.
+- A full interactive browser test: headless Chromium did not complete in the isolated build environment. Static serving and source/data checks passed, but this is not a substitute for checking the published app on the target phone.
+
+KANJI DATA LIMITATION
+The package includes stroke counts and on/kun reading fields for the 110-character course set. It links to KanjiVG for detailed per-character stroke-order diagrams; those diagrams are not bundled offline. Stroke-order display/animation and automated handwriting grading are not claimed. The stroke-count values were included in the project data and checked for presence/range, but a full character-by-character comparison against the latest KANJIDIC2 release was not completed in this build. Treat them as study-reference data, not an official JLPT list.
+
+JLPT SCORING NOTE
+Official N5 uses scaled scores: 80/180 overall, 38/120 for Language Knowledge (Vocabulary/Grammar) + Reading, and 19/60 for Listening. The app's 80% lesson gate and raw mock percentages are practice metrics, not official scaled scores.
+
+USER ACTION REQUIRED
+Upload the extracted folder contents to the repository root, enable GitHub Pages from main /(root), open the HTTPS page in Chrome, install the PWA, load it once online, then test offline. Follow Upload Guide PDF and START_HERE.txt.
