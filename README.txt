@@ -13,7 +13,8 @@ COURSE DATA
 - 35-day course outline follows the user's final curriculum, not the old 79-to-35 mapping.
 
 LEARNING FEATURES
-- Calendar-based day unlocks. Day 1 is available after the kana check on the start date; Day N opens no earlier than start date + N-1 days and only after Day N-1 passes.
+- Sequential unlocking: Day 1 opens after the kana check. Day N opens as soon as the Day N-1 exam is passed with 80% or more (there is no waiting for a date). Below 80% the same day repeats until you pass.
+- Every day ends with a timed exam (60 or 90 minutes, 42 to 75 questions) covering all days so far, with hard questions mixed in.
 - Cumulative mastery tests include at least one question from every day covered so far, plus extra randomized questions. The app's 80% gate is a learning rule, not an official JLPT score.
 - Offline dictionary, local Sensei Helper, flashcards (Again/Hard/Good/Easy), mistake notebook, particle lab, conversation scenarios, listening tracker, daily planner, JSON backup/restore and progress report.
 - Speaking recorder and playback depend on browser microphone support. There is no automatic speech recognition or pronunciation grading.
@@ -37,8 +38,6 @@ IMPORTANT
 - Do not upload copyrighted textbook PDFs to a public repository. This app uses original practice examples and summaries; consult LICENSES.txt for references.
 
 STRUCTURAL VALIDATION
-A structural data test is included at tests/validate-course.js. Run with Node.js:
-node tests/validate-course.js
 
 DAILY STUDY LOAD
 All 843 vocabulary entries are assigned across the 35-day course: 6-27 new entries per day, grouped by theme. All 110 kanji are assigned across the course: 3 per day, with 4 on five spaced checkpoint days. Every grammar focus includes five kana-first example sentences. Daily readings contain at least six short sentences and use vocabulary assigned by that day; spaces are inserted to help beginners see word boundaries.

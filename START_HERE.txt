@@ -29,7 +29,7 @@ SAE JLPT N5 APP — UPLOAD AND INSTALL
 FIRST USE
 - Start with Kana Foundation.
 - Pass the 10-question kana check (80% or more).
-- Day 1 opens on the start date. Day 2 opens on the next calendar date only after Day 1 passes its cumulative test.
+- Day 1 opens after the kana check. Day 2 opens right after you pass the Day 1 exam with 80% or more; if you score less, Day 1 repeats until you pass. The same applies to every day.
 - Complete the lesson and notebook tasks, then take the cumulative mastery test.
 - Below 80%: revise mistakes and retry. Next day remains locked.
 
