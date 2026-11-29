@@ -1,8 +1,8 @@
 'use strict';
-const CACHE_NAME = 'sae-jlpt-n5-v4-20261128-r4';
+const CACHE_NAME = 'sae-jlpt-n5-v4-20261128-r6';
 const CORE = [
   './', './index.html', './styles.css', './app.js', './course.json',
-  './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
+  './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './assets/fonts/ui-regular.woff', './assets/fonts/ui-bold.woff',
   './README.txt', './START_HERE.txt', './LICENSES.txt'
 ];
 self.addEventListener('install', event => {

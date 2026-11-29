@@ -23,3 +23,5 @@ The application code and original authored lesson content in this package are pr
 
 5. External services
 The YouTube playlist and external stroke-order reference are third-party links. Their content, availability, privacy terms and network requirements are controlled by those providers.
+
+Fonts: assets/fonts/ui-regular and ui-bold are Latin subsets of DejaVu Sans (free Bitstream Vera/DejaVu license; permits embedding and redistribution). Japanese text uses fonts on the user's device.

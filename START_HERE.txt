@@ -43,4 +43,4 @@ TROUBLESHOOTING
 - Changes not appearing: refresh the GitHub Pages site; if an old service worker is active, close the app and reload the site online once.
 - Lost progress: restore the most recent JSON backup. Progress does not sync automatically between devices.
 
-The app is a PWA, not an APK. The daily load is intensive: 6-30 new vocabulary entries (grouped by theme) and 3–4 kanji per day. Plan additional revision time if needed. The repository is not modified by this ZIP; uploading and committing are steps you perform yourself.
+The app is a PWA, not an APK. The daily load is intensive: 6-27 new vocabulary entries (grouped by theme) and 3–4 kanji per day. Plan additional revision time if needed. The repository is not modified by this ZIP; uploading and committing are steps you perform yourself.

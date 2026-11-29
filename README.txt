@@ -41,5 +41,5 @@ A structural data test is included at tests/validate-course.js. Run with Node.js
 node tests/validate-course.js
 
 DAILY STUDY LOAD
-All 843 vocabulary entries are assigned across the 35-day course: 6-30 new entries per day, grouped by theme. All 110 kanji are assigned across the course: 3 per day, with 4 on five spaced checkpoint days. Every grammar focus includes five kana-first example sentences. Daily readings contain at least six short sentences and use vocabulary assigned by that day; spaces are inserted to help beginners see word boundaries.
+All 843 vocabulary entries are assigned across the 35-day course: 6-27 new entries per day, grouped by theme. All 110 kanji are assigned across the course: 3 per day, with 4 on five spaced checkpoint days. Every grammar focus includes five kana-first example sentences. Daily readings contain at least six short sentences and use vocabulary assigned by that day; spaces are inserted to help beginners see word boundaries.
 This is an intensive schedule. Some learners will need more than 90 minutes per day and additional review days. The schedule is not a promise of a JLPT pass in 35 calendar days.
