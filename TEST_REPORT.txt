@@ -104,3 +104,8 @@ UPDATE 7: STUCK-ON-OLD-VERSION FIX (service worker)
 Symptom: the GitHub Pages link showed the old app in a normal browser but the new app in incognito. Likely cause: the old sw.js was cache-first and used cache.addAll(), which fails the whole install if any single file is missing (e.g. the new assets/fonts folder was not uploaded), so the phone kept the old worker and old cache. (Likely cause, not proven on your phone.)
 Fix: sw.js (cache r7) is now network-first (always tries the newest file, uses cache only offline), installs each file separately so a missing file cannot block the update, deletes old caches, and app.js registers it with updateViaCache:'none' and reloads once when a new worker takes over. Node tests pass: install survives a 404 font, old caches deleted, online serves fresh file, offline serves cached copy, cross-origin requests untouched.
 A phone that is already stuck needs one manual clean-up (see START steps in chat): upload ALL files including assets/fonts, then clear the site's data once or unregister the old worker.
+
+UPDATE 8: HARD QUESTIONS IN TESTS (latest package, without Minna additions)
+310 rule-based hard questions (counters, time, dates, adjective forms, antonyms, 37 hand-written grammar cloze) are mixed into tests: each daily test has at least 40% hard questions when enough exist, tests are 15-49 questions, and the readiness test uses 18 hard + 17 other. Vocabulary stays at 843 entries (793 original + 50 supplementary), balanced 6-27 per day.
+Tests passing (Node DOM-stub): click bug, 35-day chain, pacing, kana flow, all tabs/tools, mock, readiness, backup, wrong-vocab->flashcards, About tab, service worker.
+This package does not include the Minna no Nihongo vocabulary additions. Real-device test not done.
