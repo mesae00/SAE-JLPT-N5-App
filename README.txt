@@ -14,6 +14,8 @@ COURSE DATA
 
 LEARNING FEATURES
 - Sequential unlocking: Day 1 opens after the kana check. Day N opens as soon as the Day N-1 exam is passed with 80% or more (there is no waiting for a date). Below 80% the same day repeats until you pass.
+- 5 special tests (Days 7, 14, 21, 28, 35; pass 85%), kanji mode with furigana, a dialogue for every day.
+- 11 hard real-life dialogues (Tools > Conversation) and a harder challenge example in every day.
 - Every day ends with a timed exam (60 or 90 minutes, 42 to 75 questions) covering all days so far, with hard questions mixed in.
 - Cumulative mastery tests include at least one question from every day covered so far, plus extra randomized questions. The app's 80% gate is a learning rule, not an official JLPT score.
 - Offline dictionary, local Sensei Helper, flashcards (Again/Hard/Good/Easy), mistake notebook, particle lab, conversation scenarios, listening tracker, daily planner, JSON backup/restore and progress report.
