@@ -14,6 +14,7 @@ COURSE DATA
 
 LEARNING FEATURES
 - Sequential unlocking: Day 1 opens after the kana check. Day N opens as soon as the Day N-1 exam is passed with 80% or more (there is no waiting for a date). Below 80% the same day repeats until you pass.
+- PDF Mock Center (answer sheets for your PDFs) and 10 JLPT-format tests (Intermediate, Hard, Advanced) in Tools.
 - 5 special tests (Days 7, 14, 21, 28, 35; pass 85%), kanji mode with furigana, a dialogue for every day.
 - 11 hard real-life dialogues (Tools > Conversation) and a harder challenge example in every day.
 - Every day ends with a timed exam (60 or 90 minutes, 42 to 75 questions) covering all days so far, with hard questions mixed in.
