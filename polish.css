@@ -1,0 +1,71 @@
+/* Motion and visual polish. Loaded after styles.css; every effect is disabled for prefers-reduced-motion. */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes sheen{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0) rotate(720deg);opacity:0}}
+@keyframes shimmer{from{background-position:-300px 0}to{background-position:300px 0}}
+
+#app>*{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+#app>*:nth-child(2){animation-delay:.05s}#app>*:nth-child(3){animation-delay:.1s}
+#app>*:nth-child(4){animation-delay:.15s}#app>*:nth-child(n+5){animation-delay:.2s}
+
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::after{content:"日";position:absolute;right:-6px;bottom:-34px;font-size:130px;font-weight:700;line-height:1;opacity:.1;pointer-events:none;z-index:-1;animation:drift 8s ease-in-out infinite}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);background-size:200% 100%;animation:sheen 7s linear infinite;pointer-events:none;z-index:-1}
+
+.card,.day-card,.stat{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+@media (hover:hover){.card:hover,.day-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(23,42,69,.14)}}
+.btn{transition:transform .12s ease,filter .2s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.96)}
+@media (hover:hover){.btn:hover{filter:brightness(1.07)}}
+
+.progress-fill{transition:width .9s cubic-bezier(.2,.8,.2,1);background-image:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.4) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-blend-mode:overlay;animation:sheen 2.4s linear infinite}
+
+.quiz-option{transition:transform .15s ease,background-color .2s ease,border-color .2s ease}
+.quiz-option:active{transform:scale(.98)}
+.quiz-option.correct{animation:pop .4s ease}
+.quiz-option.wrong{animation:shake .4s ease}
+
+.nav-item{transition:color .2s ease,transform .2s ease}
+.nav-item.active{transform:translateY(-2px)}
+.nav-item.active span{display:inline-block;animation:pop .35s ease}
+.kana-cell{transition:transform .15s ease,background-color .2s ease}
+@media (hover:hover){.kana-cell:hover{transform:scale(1.08)}}
+.flashcard{transition:transform .25s ease,box-shadow .25s ease}
+.toast{transition:opacity .25s ease,transform .25s ease}
+.loading-card{background-image:linear-gradient(90deg,transparent,rgba(120,160,210,.18),transparent);background-size:300px 100%;background-repeat:no-repeat;animation:shimmer 1.4s linear infinite}
+
+.confetti-piece{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;z-index:60;pointer-events:none;animation:fall 2.2s cubic-bezier(.3,.5,.5,1) forwards}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* App feel: no tap flash, no accidental pull-to-refresh, faster taps */
+html{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+button,.btn,.nav-item,.quiz-option,.card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nav-item,.btn{-webkit-user-select:none;user-select:none}
+
+/* Launch splash screen */
+@keyframes logoIn{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ring{0%{transform:scale(.6);opacity:.55}100%{transform:scale(1.7);opacity:0}}
+@keyframes load{from{width:0}to{width:100%}}
+@keyframes kana{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;overflow:hidden;background:radial-gradient(circle at 50% 38%,#20447a 0,#14233f 55%,#0c1629 100%);transition:opacity .55s ease,visibility .55s}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-ring{position:absolute;top:calc(50% - 150px);width:180px;height:180px;border-radius:50%;border:2px solid rgba(120,174,224,.6);animation:ring 2.4s ease-out infinite}
+.splash-ring.r2{animation-delay:1.2s}
+.splash-logo{width:104px;height:104px;border-radius:28px;background:#e8f1fc;color:#14233f;display:grid;place-items:center;font-size:62px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.4);animation:logoIn .8s cubic-bezier(.2,1.2,.3,1) both,logoFloat 4s ease-in-out 1s infinite;margin-bottom:10px}
+.splash-name{font-size:26px;font-weight:700;letter-spacing:.05em;animation:rise .6s .35s both}
+.splash-tag{opacity:.8;font-size:15px;animation:rise .6s .5s both}
+.splash-bar{width:150px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:18px;overflow:hidden;animation:rise .5s .6s both}
+.splash-bar i{display:block;height:100%;border-radius:4px;background:#78aee0;animation:load 1.6s .7s ease-out both}
+.splash-slow{position:absolute;bottom:36px;padding:0 24px;text-align:center;font-size:13px;opacity:0;animation:rise .5s 8s both}
+.sk{position:absolute;font-size:44px;opacity:.1;animation:kana 7s ease-in-out infinite}
+.k1{left:8%;top:12%}.k2{right:10%;top:18%;animation-delay:1s;font-size:56px}.k3{left:14%;bottom:20%;animation-delay:2s;font-size:60px}
+.k4{right:16%;bottom:16%;animation-delay:3s}.k5{left:46%;top:7%;animation-delay:4s;font-size:36px}.k6{right:6%;top:52%;animation-delay:5s;font-size:38px}
+
+:focus-visible{outline:3px solid #78aee0;outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.splash-ver{position:absolute;bottom:12px;font-size:11px;opacity:.35}

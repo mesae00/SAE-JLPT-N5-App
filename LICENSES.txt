@@ -1,0 +1,27 @@
+SOURCE AND LICENCE NOTES
+
+1. User-supplied learning references
+The curriculum was prepared with reference to the user's supplied Minna no Nihongo materials, Genki workbook, Nihongo Challenge N5-N4 kanji material, and the user's N5 prompt / 35-day bootcamp documents. These books remain copyrighted by their respective publishers. The app does not bundle or reproduce their textbook pages or answer keys. Lesson explanations, practice prompts, reading passages and example conversations in this app are original summaries/examples.
+
+2. JLPT official information
+Official JLPT section timings, question-type guidance and pass-score information are referenced for exam structure only. The app's questions are original practice questions and are not official JLPT questions or past papers.
+https://www.jlpt.jp/e/guideline/testsections.html
+https://www.jlpt.jp/e/guideline/results.html
+https://www.jlpt.jp/e/guideline/pdf/n5_e_revised.pdf
+
+3. Kanji reference
+KanjiVG provides Japanese-style stroke-order vector graphics and is licensed CC BY-SA 3.0. This app links to the KanjiVG reference site; it does not embed KanjiVG SVG stroke data.
+https://kanjivg.tagaini.net/
+https://github.com/KanjiVG/kanjivg
+
+KANJIDIC2 is maintained by the Electronic Dictionary Research and Development Group (EDRDG). It is a reference for kanji readings, meanings and stroke-count data; any redistribution of derived data must follow the EDRDG licence and acknowledgement requirements.
+https://www.edrdg.org/kanjidic/kanjidic2.html
+https://www.edrdg.org/edrdg/licence.html
+
+4. Application code and authored content
+The application code and original authored lesson content in this package are provided for personal educational use. If you publish a modified copy, preserve this notice and verify the licence terms of any third-party data you add.
+
+5. External services
+The YouTube playlist and external stroke-order reference are third-party links. Their content, availability, privacy terms and network requirements are controlled by those providers.
+
+Fonts: assets/fonts/ui-regular and ui-bold are Latin subsets of DejaVu Sans (free Bitstream Vera/DejaVu license; permits embedding and redistribution). Japanese text uses fonts on the user's device.
