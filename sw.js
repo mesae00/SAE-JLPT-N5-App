@@ -1,9 +1,11 @@
 'use strict';
 // Network-first: always try the newest file, fall back to cache when offline.
 // Install never fails because one file is missing (the old version did, which left phones stuck on an old app).
-const CACHE_NAME = 'sae-jlpt-n5-r13';
+const CACHE_NAME = 'sae-jlpt-n5-r17';
 const CORE = [
-  './', './index.html', './styles.css', './app.js', './course.json',
+  './', './index.html', './styles.css', './polish.css', 
+  './js/01-core.js', './js/02-events-init.js', './js/03-home-kana-lesson.js', './js/04-series-pdf-mocks.js', './js/05-exams.js', './js/06-tools.js', './js/07-actions-features.js', './js/08-boot.js', './js/09-effects.js',
+  './course.json',
   './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   './assets/fonts/ui-regular.woff', './assets/fonts/ui-bold.woff'
 ];

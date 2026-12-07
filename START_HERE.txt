@@ -5,7 +5,7 @@ SAE JLPT N5 APP — UPLOAD AND INSTALL
 3) Upload the CONTENTS of the extracted folder to the repository root. Do not upload an extra wrapper folder around them.
 4) Confirm these files are visible at the repository root:
    index.html
-   app.js
+   js/ (folder with 8 .js files)
    course.json
    styles.css
    manifest.webmanifest
@@ -13,7 +13,7 @@ SAE JLPT N5 APP — UPLOAD AND INSTALL
    icon.svg
    icon-192.png
    icon-512.png
-   README.txt
+   README.md
    START_HERE.txt
    LICENSES.txt
    TEST_REPORT.txt
@@ -37,7 +37,7 @@ BACKUP
 Tools → Backup → Export JSON. Keep a copy somewhere safe. Import replaces the current local progress after confirmation.
 
 TROUBLESHOOTING
-- Blank screen: confirm course.json and app.js are in the same root folder as index.html.
+- Blank screen: confirm course.json and the js/ folder are in the same root folder as index.html.
 - Install option missing: open the HTTPS GitHub Pages URL in Chrome, not inside the GitHub app or a file manager.
 - Offline data missing: open the site online once and wait for the cache to finish, then reload.
 - Changes not appearing: refresh the GitHub Pages site; if an old service worker is active, close the app and reload the site online once.
