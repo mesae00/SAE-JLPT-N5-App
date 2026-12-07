@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13243a">
+<meta name="description" content="Offline-first, guided Japanese JLPT N5 study system with 35-day lessons, vocabulary, kanji, grammar, revision and mock practice.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="polish.css">
+<title>SAE JLPT N5 App</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="SAE JLPT N5 home"><span class="brand-mark">日</span><span><b>SAE JLPT N5</b><small>35-day guided learning</small></span></a>
+  <div class="top-actions"><span id="offlineStatus" class="status-pill">Offline-ready</span><button id="installBtn" class="btn tiny hidden">Install</button></div>
+</header>
+<main id="app" aria-live="polite"><div class="loading-card">Loading your Japanese course…</div></main>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button data-tab="home" class="nav-item active"><span>⌂</span><small>Home</small></button>
+  <button data-tab="learn" class="nav-item"><span>学</span><small>Learn</small></button>
+  <button data-tab="tools" class="nav-item"><span>道</span><small>Tools</small></button>
+  <button data-tab="listen" class="nav-item"><span>♫</span><small>Listen</small></button>
+  <button data-tab="progress" class="nav-item"><span>▥</span><small>Progress</small></button>
+  <button data-tab="about" class="nav-item"><span>ⓘ</span><small>About</small></button>
+</nav>
+<div id="toast" class="toast" role="status"></div>
+<input id="backupFile" type="file" accept="application/json,.json" hidden>
+<script src="app-01-core.js" defer></script>
+<script src="app-02-events-init.js" defer></script>
+<script src="app-03-home-kana-lesson.js" defer></script>
+<script src="app-04-series-pdf-mocks.js" defer></script>
+<script src="app-05-exams.js" defer></script>
+<script src="app-06-tools.js" defer></script>
+<script src="app-07-actions-features.js" defer></script>
+<script src="app-08-boot.js" defer></script>
+<script src="app-09-effects.js" defer></script>
+</body>
+</html>

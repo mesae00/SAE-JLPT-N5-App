@@ -1,0 +1,1 @@
+{ "name": "sae-jlpt-n5-app", "version": "4.3.1", "private": true, "description": "Offline-first JLPT N5 study PWA", "scripts": { "test": "node tests/data.test.js && node tests/smoke.test.js", "start": "python3 -m http.server 8080" } }
