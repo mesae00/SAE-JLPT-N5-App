@@ -43,12 +43,13 @@ npm test
 ## Known limitations
 - Practice percentages are not official JLPT scaled scores
 - Hinglish glosses (843 entries) are not fully proofread; please open an issue for any mistake
-- The code is split into plain scripts with shared global scope and dense lines; formatting and ES modules are the next refactor
+- Code is formatted into readable blocks (long HTML template strings stay on one line); plain scripts with shared global scope, ES modules are the next refactor
 - No listening audio; speaking practice uses the device's text-to-speech and microphone
 
 ## Roadmap
 - [x] Split the single script into ordered files
-- [ ] Format the code (Prettier) and move to ES modules
+- [x] Format the code into readable blocks
+- [ ] Move to ES modules
 - [ ] Proofread all Hinglish glosses
 - [ ] N4 course
 

@@ -17,12 +17,20 @@
       p.style.animationDelay = (Math.random() * 0.35) + 's';
       document.body.appendChild(p);
       setTimeout(() => p.remove(), 2800);
+      
     }
+    
   }
   new MutationObserver(() => {
     const h = root.querySelector('.hero h1');
     const m = h && /(\d+)%/.exec(h.textContent);
-    if (m && +m[1] >= 80 && h.textContent !== lastShown) { lastShown = h.textContent; confetti(); }
+    if (m && +m[1] >= 80 && h.textContent !== lastShown) {
+      lastShown = h.textContent;
+      confetti();
+      
+    }
     else if (!m) lastShown = '';
+    
   }).observe(root, { childList: true });
+  
 })();
