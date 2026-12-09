@@ -24,8 +24,12 @@ function startSeries(k){
     toast('Unlocks after you pass the Day '+t.unlockDay+' exam.');
     return;
   }
+  if(resumeActive('series',t.unlockDay,k))toast('Resumed your test: same questions, your answers are saved.');
+  else{
   const sr=makeSeries(k);
   activeQuiz={kind:'series',k,day:t.unlockDay,questions:sr.questions,minutes:sr.minutes,deadline:Date.now()+sr.minutes*60000,answers:{}};
+  saveActive();
+  }
   startExamTimer();
   renderQuiz();
   window.scrollTo(0,0);
@@ -186,8 +190,12 @@ function startSpecial(k){
     toast('Pass the Day '+L+' exam first.');
     return;
   }
-  const sp=makeSpecial(k);
-  activeQuiz={kind:'special',k,day:L,questions:sp.questions,minutes:sp.minutes,deadline:Date.now()+sp.minutes*60000,answers:{}};
+  if(resumeActive('special',L,k))toast('Resumed your test: same questions, your answers are saved.');
+  else{
+    const sp=makeSpecial(k);
+    activeQuiz={kind:'special',k,day:L,questions:sp.questions,minutes:sp.minutes,deadline:Date.now()+sp.minutes*60000,answers:{}};
+    saveActive();
+  }
   startExamTimer();
   renderQuiz();
   window.scrollTo(0,0);

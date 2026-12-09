@@ -43,6 +43,7 @@ function startExamTimer(){
       return;
     }
     const left=activeQuiz.deadline-Date.now();
+    if(Math.floor(left/1000)%5===0)saveActive();
     const el=$('#examTimer');
     if(el)el.textContent=fmtTime(left);
     if(left<=0){
@@ -61,8 +62,12 @@ function startCumulative(n){
     toast('Complete the lesson and notebook tasks first.');
     return;
   }
-  const ex=makeExam(n);
-  activeQuiz={kind:'day',day:n,questions:ex.questions,minutes:ex.minutes,deadline:Date.now()+ex.minutes*60000,answers:{}};
+  if(resumeActive('day',n))toast('Resumed your test: same questions, your answers are saved.');
+  else{
+    const ex=makeExam(n);
+    activeQuiz={kind:'day',day:n,questions:ex.questions,minutes:ex.minutes,deadline:Date.now()+ex.minutes*60000,answers:{}};
+    saveActive();
+  }
   startExamTimer();
   renderQuiz();
   window.scrollTo(0,0);
@@ -87,6 +92,7 @@ function submitQuiz(){
     }else toast(`Kana check ${pct}%. Review and retry.`);
     save();
     activeQuiz=null;
+    clearActive();
     render();
     return;
   }
@@ -101,6 +107,7 @@ function submitQuiz(){
     save();
     const rs={day:qz.day,pct,score,total:qz.questions.length,wrong,series:qz.k};
     activeQuiz=null;
+    clearActive();
     renderQuizResult(rs);
     return;
   }
@@ -117,6 +124,7 @@ function submitQuiz(){
     save();
     const rs={day:qz.day,pct,score,total:qz.questions.length,wrong,special:qz.k};
     activeQuiz=null;
+    clearActive();
     renderQuizResult(rs);
     return;
   }
@@ -139,6 +147,7 @@ function submitQuiz(){
   save();
   const result={day:n,pct,score,total:qz.questions.length,wrong};
   activeQuiz=null;
+  clearActive();
   renderQuizResult(result);
 }
 function renderQuizResult(r){

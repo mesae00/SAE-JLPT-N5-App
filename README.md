@@ -8,6 +8,7 @@ Most N5 resources assume English-only learners and need a constant connection. T
 ## Features
 - 35 sequential days; the next day unlocks after passing the day's exam (80%)
 - 843 vocabulary entries (English + Hinglish), 110 course kanji, kana charts, 59 grammar points
+- Unfinished timed tests are saved: close the app and the same questions, order and your answers come back (timer pauses while you are away)
 - 4,188 practice questions, timed exams, JLPT-format mock tests, flashcards (spaced repetition), mistake notebook
 - Offline dictionary, dialogues, particle lab, JSON backup/restore, speech practice with the device's own voice
 - Installable PWA: animated launch screen, smooth transitions, confetti on 80%+ results, subtle haptics, dark mode; animations switch off for reduced-motion users

@@ -77,6 +77,7 @@ function handleAction(a,d){
     break;
     case'answer':if(activeQuiz){
       activeQuiz.answers[d.index]=d.option;
+      saveActive();
       if(activeQuiz.kind==='particle')renderParticleQuiz();
       else renderQuiz();
     }
@@ -85,6 +86,7 @@ function handleAction(a,d){
     break;
     case'cancel-quiz':clearInterval(examTimer);
     activeQuiz=null;
+    clearActive();
     render();
     break;
     case'retry-quiz':startCumulative(Number(d.day));
@@ -334,7 +336,11 @@ function startReadiness(){
   const hardR=pool.filter(q=>q.level==='hard'),easyR=pool.filter(q=>q.level!=='hard');
   const hn=Math.min(18,hardR.length);
   const qs=shuffle([...sample(hardR,hn),...sample(easyR,35-hn)]).map(q=>({...q,opts:shuffle(q.opts)}));
-  activeQuiz={kind:'readiness',day:35,questions:qs,answers:{}};
+  if(resumeActive('readiness',35))toast('Resumed your check: same questions.');
+  else{
+    activeQuiz={kind:'readiness',day:35,questions:qs,answers:{}};
+    saveActive();
+  }
   renderQuiz();
   window.scrollTo(0,0);
 }
@@ -354,6 +360,7 @@ submitQuiz=function(){
     recordStudy();
     save();
     activeQuiz=null;
+    clearActive();
     $('#app').innerHTML=`<div class="hero"><div class="eyebrow">N5 readiness check</div><h1>${pct}%</h1><p>${pct>=80?'Readiness check passed. Your N4 bridge roadmap is available.':'Not ready yet. Review the weak areas and repeat the assessment later.'}</p><button class="btn" data-action="progress">Back to progress</button></div>`;
     return;
   }

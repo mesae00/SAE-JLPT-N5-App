@@ -28,6 +28,30 @@ function shuffle(a){
 function sample(a,n){
   return shuffle(a).slice(0,Math.min(n,a.length));
 }
+const ACTIVE_KEY=STORE+'_active';
+function saveActive(){
+  try{
+    if(!activeQuiz||!['day','series','special','readiness'].includes(activeQuiz.kind))return;
+    const q={...activeQuiz,savedAt:Date.now()};
+    if(q.deadline)q.remaining=Math.max(0,q.deadline-Date.now());
+    localStorage.setItem(ACTIVE_KEY,JSON.stringify(q));
+  }catch(e){}
+}
+function clearActive(){
+  try{localStorage.removeItem(ACTIVE_KEY);}catch(e){}
+}
+function resumeActive(kind,day,k){
+  try{
+    const q=JSON.parse(localStorage.getItem(ACTIVE_KEY)||'null');
+    if(!q||q.kind!==kind||q.day!==day||(q.k||0)!==(k||0)||!q.questions||!q.questions.length)return false;
+    if(Date.now()-q.savedAt>3*86400000){clearActive();return false;}
+    if(q.remaining!=null)q.deadline=Date.now()+q.remaining;
+    activeQuiz=q;
+    return true;
+  }catch(e){return false;}
+}
+window.addEventListener('pagehide',saveActive);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveActive();});
 function save(){
   try{
     localStorage.setItem(STORE,JSON.stringify(state));
